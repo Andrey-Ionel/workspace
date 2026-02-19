@@ -102,7 +102,6 @@ function validateIncomingMessage(data) {
 /* ================= WEBSOCKET ================= */
 
 wss.on("connection", (ws, req) => {
-  /* 🔐 JWT FROM HANDSHAKE */
   const params = new URLSearchParams(req.url.replace("/?", ""));
   const token = params.get("token");
 
@@ -112,7 +111,7 @@ wss.on("connection", (ws, req) => {
     return;
   }
 
-  ws.userId = payload.sub; // ✅ ЕДИНСТВЕННЫЙ источник userId
+  ws.userId = payload.sub;
   ws.isAlive = true;
 
   ws.messageCount = 0;
@@ -155,7 +154,7 @@ wss.on("connection", (ws, req) => {
     }
 
     const message = {
-      senderId: ws.userId, // 🔥 НЕ ИЗ КЛИЕНТА
+      senderId: ws.userId,
       messageId: crypto.randomUUID(),
       message: data.message,
       date: new Date().toISOString(),
